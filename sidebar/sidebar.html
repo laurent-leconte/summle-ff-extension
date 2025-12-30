@@ -13,22 +13,32 @@
   </header>
   <main class="sidebar__content">
     <section class="sidebar__panel" aria-live="polite">
-      <p class="sidebar__placeholder">Helper UI will appear here once the logic is added.</p>
       <div class="sidebar__section">
-        <div class="sidebar__section-label">Current puzzle string</div>
-        <div id="puzzle-string" class="sidebar__value">Waiting for data…</div>
+        <div class="sidebar__section-label">Status</div>
+        <div class="status-row">
+          <span class="status-bullet" id="status-fetch-bullet">•</span>
+          <span class="status-step" id="status-fetch-text" data-label="Fetching data">Fetching data</span>
+        </div>
+        <div class="status-row status-row--hidden" id="solve-row">
+          <span class="status-bullet" id="status-solve-bullet">•</span>
+          <span class="status-step" id="status-solve-text" data-label="Solving puzzle">Solving puzzle</span>
+        </div>
+        <div class="status-summary" id="status-summary">
+          <div class="status-summary-label">Results</div>
+          <div class="sidebar__value" id="status-results">Waiting for puzzle data…</div>
+        </div>
       </div>
-      <div class="sidebar__section">
-        <div class="sidebar__section-label">Target</div>
-        <div id="target-value" class="sidebar__value">—</div>
-      </div>
-      <div class="sidebar__section">
-        <div class="sidebar__section-label">Shortest solution</div>
-        <div id="solutions" class="sidebar__value">Solver not run yet.</div>
-      </div>
-      <div class="sidebar__section">
-        <div class="sidebar__section-label">Number of solutions</div>
-        <div id="solutions-count" class="sidebar__value">—</div>
+    </section>
+
+    <section class="sidebar__panel" aria-live="polite">
+      <div class="sidebar__section sidebar__section--hidden" id="solution-section">
+        <div class="solution-header">
+          <div class="sidebar__section-label">Solution</div>
+          <button id="reveal-btn" class="reveal-btn" type="button">Hint</button>
+        </div>
+        <div class="sidebar__card">
+          <div id="solution-steps" class="solution-steps"></div>
+        </div>
       </div>
     </section>
   </main>

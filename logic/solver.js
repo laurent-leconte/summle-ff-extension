@@ -14,16 +14,12 @@ class Solution {
     }
   }
 
-  explain(includeHeader = true) {
+  usedNumbers() {
     const result = [];
-    if (includeHeader) {
-      result.push(`${this.value} can be computed in ${this.numSteps} steps`);
-    }
-    if (typeof this.formula === "number") return result;
-    const [left, op, right] = this.formula;
-    result.push(...left.explain(false));
-    result.push(...right.explain(false));
-    result.push(`${left.value} ${op} ${right.value} = ${this.value}`);
+    if (typeof this.formula === "number") return [this.value];
+    const [left, _, right] = this.formula;
+    result.push(...left.usedNumbers());
+    result.push(...right.usedNumbers());
     return result;
   }
 }
@@ -37,10 +33,26 @@ class Operator {
 }
 
 const operators = [
-  new Operator("+", (x, y) => x + y, () => true),
-  new Operator("*", (x, y) => x * y, (_, y) => y > 1),
-  new Operator("-", (x, y) => x - y, (x, y) => x !== y),
-  new Operator("/", (x, y) => Math.floor(x / y), (x, y) => y > 1 && x % y === 0)
+  new Operator(
+    "+",
+    (x, y) => x + y,
+    () => true
+  ),
+  new Operator(
+    "*",
+    (x, y) => x * y,
+    (_, y) => y > 1
+  ),
+  new Operator(
+    "-",
+    (x, y) => x - y,
+    (x, y) => x !== y
+  ),
+  new Operator(
+    "/",
+    (x, y) => Math.floor(x / y),
+    (x, y) => y > 1 && x % y === 0
+  ),
 ];
 
 const parseInputs = (puzzString) => {
@@ -95,6 +107,27 @@ const generateSolutions = (inputs) => {
   return solutions;
 };
 
+/**
+ * Returns an array of elements that are in arr1 but not arr2
+ */
+const difference = (arr1, arr2) => {
+  const counts = new Map();
+  for (const item of arr2) {
+    counts.set(item, (counts.get(item) || 0) + 1);
+  }
+
+  const result = [];
+  for (const item of arr1) {
+    const count = counts.get(item) || 0;
+    if (count > 0) {
+      counts.set(item, count - 1);
+    } else {
+      result.push(item);
+    }
+  }
+  return result;
+};
+
 const findShortest = (solutionsMap, target) => {
   const targetSolutions = solutionsMap.get(target);
   if (!targetSolutions || targetSolutions.size === 0) return null;
@@ -107,19 +140,59 @@ const findShortest = (solutionsMap, target) => {
   return shortest;
 };
 
+const explainSolution = (solution, puzzleNumbers) => {
+  const result = [];
+  const unusedNumbers = difference(puzzleNumbers, solution.usedNumbers());
+  if (unusedNumbers.length > 0) {
+    for (const num of unusedNumbers) {
+      result.push(`${num} is unused`);
+    }
+  }
+  // recursively explain the solution steps
+  const getSteps = (sol) => {
+    if (typeof sol.formula === "number") return [];
+    const [left, op, right] = sol.formula;
+    return [
+      ...getSteps(left),
+      ...getSteps(right),
+      `${left.value} ${op} ${right.value} = ${sol.value}`,
+    ];
+  };
+  const steps = getSteps(solution);
+  result.push(...steps);
+  return result;
+};
+
 // Parse, solve, and return the shortest solution and count for the target.
 export function solvePuzzle(puzzString, explicitTarget = null) {
   const { numbers, target: inferredTarget } = parseInputs(puzzString);
-  const target = Number.isFinite(explicitTarget) ? explicitTarget : inferredTarget;
+  const target = Number.isFinite(explicitTarget)
+    ? explicitTarget
+    : inferredTarget;
   if (!Number.isFinite(target) || numbers.length === 0) {
-    return { solutionsMap: new Map(), shortest: null, target, totalSolutions: 0 };
+    return {
+      solutionsMap: new Map(),
+      shortest: null,
+      target,
+      totalSolutions: 0,
+    };
   }
 
   const solutionsMap = generateSolutions(numbers);
   const shortest = findShortest(solutionsMap, target);
   const targetSolutions = solutionsMap.get(target);
   const totalSolutions = targetSolutions ? targetSolutions.size : 0;
-  return { solutionsMap, shortest, target, totalSolutions };
+  const explanation =
+    shortest && numbers.length > 0 ? explainSolution(shortest, numbers) : [];
+  return { solutionsMap, shortest, target, totalSolutions, explanation };
 }
 
-export { Solution, Operator, operators, parseInputs, generateSolutions, findShortest };
+export {
+  Solution,
+  Operator,
+  operators,
+  parseInputs,
+  generateSolutions,
+  findShortest,
+  explainSolution,
+};

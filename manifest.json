@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Summle Helper Sidebar",
+  "version": "0.1.0",
+  "description": "Firefox sidebar extension scaffold for summle.net.",
+  "icons": {
+    "32": "icons/icon.svg",
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "sidebar_action": {
+    "default_title": "Summle Helper",
+    "default_panel": "sidebar/sidebar.html"
+  },
+  "permissions": [
+    "tabs"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://summle.net/*"
+      ],
+      "js": [
+        "content/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": [
+    "https://summle.net/*"
+  ]
+}

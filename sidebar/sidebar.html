@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Summle Helper</title>
+  <link rel="stylesheet" href="sidebar.css">
+</head>
+<body>
+  <header class="sidebar__header">
+    <div class="sidebar__title">Summle Helper</div>
+    <p class="sidebar__subtitle">Sidebar scaffold for summle.net</p>
+  </header>
+  <main class="sidebar__content">
+    <section class="sidebar__panel" aria-live="polite">
+      <p class="sidebar__placeholder">Helper UI will appear here once the logic is added.</p>
+      <div class="sidebar__section">
+        <div class="sidebar__section-label">Current puzzle string</div>
+        <div id="puzzle-string" class="sidebar__value">Waiting for data…</div>
+      </div>
+      <div class="sidebar__section">
+        <div class="sidebar__section-label">Target</div>
+        <div id="target-value" class="sidebar__value">—</div>
+      </div>
+      <div class="sidebar__section">
+        <div class="sidebar__section-label">Shortest solution</div>
+        <div id="solutions" class="sidebar__value">Solver not run yet.</div>
+      </div>
+      <div class="sidebar__section">
+        <div class="sidebar__section-label">Number of solutions</div>
+        <div id="solutions-count" class="sidebar__value">—</div>
+      </div>
+    </section>
+  </main>
+  <script src="sidebar.js" type="module"></script>
+</body>
+</html>

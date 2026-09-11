@@ -9,35 +9,53 @@
 <body>
   <header class="sidebar__header">
     <div class="sidebar__title">Summle Helper</div>
-    <p class="sidebar__subtitle">Sidebar scaffold for summle.net</p>
+    <p class="sidebar__subtitle">
+      <span id="status-line-text">Fetching data…</span>
+      <button id="refetch-btn" class="icon-btn" type="button" aria-label="Refresh puzzle data">
+        <svg class="icon icon--reload" viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false">
+          <path d="M17.65 6.35A7.95 7.95 0 0012 4a8 8 0 100 16 8 8 0 007.9-6h-2.08A6 6 0 1112 6a5.93 5.93 0 013.95 1.5L13 10h7V3l-2.35 3.35z" />
+        </svg>
+      </button>
+    </p>
   </header>
   <main class="sidebar__content">
-    <section class="sidebar__panel" aria-live="polite">
-      <div class="sidebar__section">
-        <div class="sidebar__section-label">Status</div>
-        <div class="status-row">
-          <span class="status-bullet" id="status-fetch-bullet">•</span>
-          <span class="status-step" id="status-fetch-text" data-label="Fetching data">Fetching data</span>
-        </div>
-        <div class="status-row status-row--hidden" id="solve-row">
-          <span class="status-bullet" id="status-solve-bullet">•</span>
-          <span class="status-step" id="status-solve-text" data-label="Solving puzzle">Solving puzzle</span>
-        </div>
-        <div class="status-summary" id="status-summary">
-          <div class="status-summary-label">Results</div>
-          <div class="sidebar__value" id="status-results">Waiting for puzzle data…</div>
-        </div>
-      </div>
-    </section>
-
     <section class="sidebar__panel" aria-live="polite">
       <div class="sidebar__section sidebar__section--hidden" id="solution-section">
         <div class="solution-header">
           <div class="sidebar__section-label">Solution</div>
           <button id="reveal-btn" class="reveal-btn" type="button">Hint</button>
         </div>
-        <div class="sidebar__card">
-          <div id="solution-steps" class="solution-steps"></div>
+      </div>
+    </section>
+
+    <section class="sidebar__panel" aria-live="polite">
+      <div class="sidebar__section">
+        <div class="solution-header">
+          <div class="sidebar__section-label">Calculator</div>
+          <div class="header-actions">
+            <span id="state-display" class="state-chip">mem: —</span>
+            <button id="clear-console" class="reveal-btn" type="button">Clear</button>
+          </div>
+        </div>
+        <div class="sidebar__card console-card">
+          <textarea id="console-output" class="console-output" readonly></textarea>
+          <div class="console-input-row">
+            <input id="console-input" class="console-input" type="text" placeholder="Type expression and press Enter" />
+            <div class="tooltip">
+              <button class="icon-btn icon-btn--ghost" type="button" aria-describedby="console-help">
+                <svg class="icon" viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false">
+                  <path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 15.25a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5zm2.25-7.67c0 1.2-.69 1.92-1.7 2.62-.76.52-.95.77-.95 1.3v.35a.6.6 0 01-1.2 0v-.4c0-1.14.62-1.78 1.44-2.35.86-.6 1.4-1.01 1.4-1.69 0-.74-.62-1.3-1.5-1.3-.9 0-1.48.55-1.52 1.37a.6.6 0 01-1.2-.06C8 7.04 9.1 6 10.79 6c1.76 0 3.46 1 3.46 3.58z"/>
+                </svg>
+              </button>
+              <div class="tooltip__bubble" role="tooltip" id="console-help">
+                Use integers with +, -, *, /, % or p (prime factorization).<br>
+		<b>mem</b> is used to fill missing operands.<br>
+                <b>mem</b> is initialized with the puzzle target and updated with the result of the latest successful operation.<br>
+		Examples: "4 + 3", "4 +", "+ 4", "p 12", "p".<br>
+		
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
